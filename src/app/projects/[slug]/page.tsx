@@ -218,7 +218,7 @@ export default async function ProjectDetailsPage({ params }: PageProps<"/project
                   className={buttonVariants({ variant: "outline", size: "lg" })}
                 >
                   <FaGithub aria-hidden="true" />
-                  Github Client
+                  Client
                 </a>
               )}
 
@@ -230,7 +230,7 @@ export default async function ProjectDetailsPage({ params }: PageProps<"/project
                   className={buttonVariants({ variant: "outline", size: "lg" })}
                 >
                   <FaGithub aria-hidden="true" />
-                  Github Server
+                  Server
                 </a>
               )}
             </div>
