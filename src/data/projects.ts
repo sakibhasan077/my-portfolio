@@ -136,7 +136,7 @@ export const projects: Project[] = [
     serverUrl: "https://github.com/sakibhasan077/wedplan-server",
     iconKey: "calendar",
     accent: "indigo",
-    image: null,
+    image: "/image/WedPlan.png",
     isSample: false,
   },
   {
