@@ -1,5 +1,11 @@
 import type { LucideIcon } from "lucide-react";
-import { BookOpen, CloudSun, LayoutDashboard, ShoppingCart } from "lucide-react";
+import {
+  BookOpen,
+  CalendarDays,
+  CloudSun,
+  LayoutDashboard,
+  ShoppingCart,
+} from "lucide-react";
 import type { ProjectIconKey } from "@/data/projects";
 
 /**
@@ -10,6 +16,7 @@ import type { ProjectIconKey } from "@/data/projects";
  */
 export const projectIcons: Record<ProjectIconKey, LucideIcon> = {
   "book-open": BookOpen,
+  calendar: CalendarDays,
   cart: ShoppingCart,
   portfolio: LayoutDashboard,
   weather: CloudSun,

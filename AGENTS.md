@@ -31,3 +31,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Tailwind CSS **v4**: there is no `tailwind.config.js`; theme tokens live in `@theme inline` + `:root` in `src/app/globals.css` (Cyber Aurora palette), and CSS compiles through the `@tailwindcss/turbopack` loader rule in `next.config.ts`.
 - shadcn/ui is initialized (`components.json`, base-nova style, Base UI primitives). Brand icons must come from `react-icons` — lucide-react v1 dropped Github/Linkedin. Icon components must never cross into client components (React can't serialize functions): data stores `iconKey` strings, mapping lives in `src/data/project-icons.ts`.
 - `src/proxy.ts` validates `/projects/:slug` before rendering. Without it, `notFound()` under Cache Components streams a **200 status** with 404 content on cold requests (bundled docs: `loading.md` → "Status codes").
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -9,7 +9,12 @@
  * src/data/project-icons.ts and never cross into client components.
  */
 
-export type ProjectIconKey = "book-open" | "cart" | "portfolio" | "weather";
+export type ProjectIconKey =
+  | "book-open"
+  | "calendar"
+  | "cart"
+  | "portfolio"
+  | "weather";
 
 export type Project = {
   slug: string;
@@ -35,6 +40,91 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+  "slug": "wedplan",
+  "title": "WedPlan - Wedding Planning Platform",
+  "summary": "A full-stack role-based platform that connects customers with wedding vendors, streamlines service discovery and bookings, and provides dedicated operational dashboards for customers, vendors, and administrators.",
+  "overview": "WedPlan is an end-to-end wedding services marketplace built to simplify event planning. Customers can discover approved wedding vendors, filter services by category, location, and price, review complete service details, and submit booking requests. Vendors can publish and manage their offerings, process customer requests, monitor service activity, and upgrade to a premium subscription. Administrators oversee the platform through user management, service approval workflows, transaction monitoring, and moderation tools. The application combines a Next.js and React frontend with a secure Express and MongoDB backend, Better Auth authentication, Stripe payments, and ImgBB image hosting.",
+  "problem": "Wedding planning typically requires customers to coordinate with multiple vendors across scattered channels while vendors struggle to manage availability, inquiries, approvals, and subscription operations in one place. WedPlan addresses this fragmentation by providing a centralized, role-aware marketplace for service discovery, booking management, content moderation, and premium vendor subscriptions.",
+  "tags": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Base UI",
+    "Better Auth",
+    "Express.js",
+    "MongoDB",
+    "Stripe",
+    "ImgBB",
+    "Motion"
+  ],
+  "features": [
+    "Responsive public experience with featured services, service categories, platform benefits, and a step-by-step planning section",
+    "Advanced wedding service browsing with name search, category and location filters, price sorting, loading states, and empty states",
+    "Better Auth authentication with email and password login, Google OAuth, protected routes, and customer/vendor role assignment",
+    "Complete customer booking workflow with event date, venue, message, booking history, status tracking, and pending-request cancellation",
+    "Vendor service management with creation, editing, deletion, active/inactive availability controls, and approval-status visibility",
+    "Vendor booking dashboard for reviewing customer details and accepting or rejecting pending requests",
+    "Free and premium subscription plans with Stripe Checkout, secure payment verification, payment success/cancel flows, and premium badges",
+    "Administrator dashboards for platform statistics, user search and role filtering, account blocking, service moderation, and transaction review",
+    "Protected server communication using Better Auth-issued session tokens in Bearer authorization headers",
+    "ImgBB profile and service image uploads with responsive image galleries",
+    "Role-specific navigation, profile settings, responsive sidebars, and mobile-friendly dashboard layouts",
+    "Business-rule enforcement for service approval, free-vendor active-service limits, duplicate bookings, ownership, and account blocking"
+  ],
+  "challenges": [
+    {
+      "challenge": "Keeping customer, vendor, and administrator capabilities isolated without creating a fragmented user experience.",
+      "solution": "Implemented a shared authentication session layer and role-specific navigation, route guards, server actions, and dashboard layouts. Protected API mutations pass session tokens through a centralized Bearer authorization helper."
+    },
+    {
+      "challenge": "Preventing invalid or unauthorized booking and service operations across the client-server boundary.",
+      "solution": "Designed server-side ownership and role checks together with guarded client workflows. Booking, cancellation, vendor updates, and administrative actions use explicit status and ownership validation instead of relying only on UI restrictions."
+    },
+    {
+      "challenge": "Activating premium subscriptions safely without trusting browser redirects or client-side payment state.",
+      "solution": "Integrated Stripe Checkout and a signed webhook flow so only verified checkout completion events update premium subscription state and create transaction records."
+    },
+    {
+      "challenge": "Managing service lifecycle states while preserving clear public and administrative views.",
+      "solution": "Modeled services with pending, approved, and rejected approval states plus independent active/inactive availability. Public browsing shows only approved active services, while vendors and administrators receive lifecycle-specific controls."
+    },
+    {
+      "challenge": "Delivering reliable profile and marketplace image uploads in a serverless-friendly architecture.",
+      "solution": "Added direct ImgBB upload flows for profile images and service galleries, with responsive Next.js rendering and graceful UI fallbacks."
+    },
+    {
+      "challenge": "Supporting a growing set of filtered marketplace and dashboard queries without losing usability.",
+      "solution": "Structured server actions around reusable authenticated fetch helpers and URL-based query parameters, enabling search, category, location, price, status, role, and vendor/customer-specific views."
+    }
+  ],
+  "improvements": [
+    "Add automated unit, integration, and end-to-end test coverage for authentication, role guards, booking rules, and payment webhooks",
+    "Introduce optimistic updates and stronger cache revalidation for faster dashboard interactions",
+    "Add pagination and server-side sorting for high-volume service, user, booking, and transaction lists",
+    "Improve image optimization and add upload validation for file type, dimensions, and size",
+    "Add real-time booking notifications and vendor/customer status alerts",
+    "Strengthen observability with structured logging, error reporting, audit trails, and payment reconciliation",
+    "Add saved favorites, vendor ratings and reviews, and customer booking reminders"
+  ],
+  "roadmap": [
+    "Expand service discovery with geolocation-based search and interactive maps",
+    "Add an end-to-end wedding checklist and budget planning workspace",
+    "Support recurring premium billing and complete subscription lifecycle management",
+    "Build direct messaging and scheduling between customers and vendors",
+    "Introduce analytics dashboards with booking conversion and revenue insights",
+    "Add automated CI/CD quality gates and comprehensive production monitoring"
+  ],
+  "liveUrl": "https://wedplan-client-one.vercel.app",
+  "repoUrl": "https://github.com/sakibhasan077/wedplan-client",
+  "clientUrl": "https://github.com/sakibhasan077/wedplan-client",
+  "serverUrl": "https://github.com/sakibhasan077/wedplan-server",
+  "iconKey": "calendar",
+  "accent": "indigo",
+  "image": null,
+  "isSample": false
+},
   {
     slug: "book-nook",
     title: "BookNook",
